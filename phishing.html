@@ -1,46 +1,80 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.1">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; color: #f2f5f9; -webkit-text-stroke: #f2f5f9; min-height: 14.0px}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 60.0px 'Apple Color Emoji'; color: #f2f5f9; -webkit-text-stroke: #f2f5f9}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 15.0px Arial; color: #fec854; -webkit-text-stroke: #fec854}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 13.2px Arial; color: #cfd8e2; -webkit-text-stroke: #cfd8e2}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; color: #f2f5f9; -webkit-text-stroke: #f2f5f9; background-color: #40a33f; background-color: rgba(64, 163, 63, 0.14)}
-    p.p8 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Arial; color: #f2f5f9; -webkit-text-stroke: #f2f5f9}
-    p.p10 {margin: 0.0px 0.0px 11.0px 0.0px; text-align: center; font: 11.0px Arial; color: #8291a9; -webkit-text-stroke: #8291a9}
-    li.li9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; color: #f2f5f9; -webkit-text-stroke: #f2f5f9}
-    span.s1 {font-kerning: none}
-    span.s2 {font-kerning: none; background-color: rgba(10, 16, 24, 0.94)}
-    span.s3 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
-    span.s4 {font: 18.0px 'Apple Color Emoji'; font-kerning: none; background-color: rgba(255, 255, 255, 0.051)}
-    span.s5 {font-kerning: none; background-color: rgba(255, 255, 255, 0.051)}
-    span.s6 {background-color: rgba(255, 255, 255, 0.051); -webkit-text-stroke: 0px #000000}
-    ul.ul1 {list-style-type: disc}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AP Cybersecurity phishing simulation">
+<title>You've Been Phished! | AP Cybersecurity</title>
+<style>
+:root{--bg:#07111f;--panel:#10243b;--text:#edf6ff;--muted:#9db0c5;--cyan:#56e0ff;--green:#63f5a6;--yellow:#ffd166;--border:rgba(120,210,255,.18)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 15% 10%,rgba(40,133,180,.20),transparent 28rem),radial-gradient(circle at 85% 85%,rgba(36,181,123,.12),transparent 28rem),var(--bg)}
+.wrap{width:min(980px,calc(100% - 36px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;color:var(--muted);font-size:.92rem}
+.brand{color:var(--text);font-weight:800;letter-spacing:.08em}
+.status:before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+main{padding:52px 0 72px}
+.card{padding:clamp(28px,6vw,58px);border:1px solid var(--border);border-radius:22px;background:linear-gradient(145deg,rgba(16,36,59,.92),rgba(9,24,40,.90));box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.hook{text-align:center;font-size:4.8rem;line-height:1;margin-bottom:14px;animation:bob 1.8s ease-in-out infinite}
+.eyebrow{text-align:center;color:var(--cyan);font-family:monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;margin-bottom:16px}
+h1{text-align:center;margin:0;font-size:clamp(2.6rem,7vw,5.2rem);line-height:.95;letter-spacing:-.045em}
+.warning{text-align:center;color:var(--yellow);font-weight:750;font-size:1.1rem;margin-top:18px}
+.message{max-width:720px;margin:25px auto 0;text-align:center;color:var(--muted);font-size:1.08rem;line-height:1.7}
+.safe{max-width:700px;margin:28px auto;padding:17px 20px;text-align:center;border:1px solid rgba(99,245,166,.35);border-radius:12px;background:rgba(99,245,166,.07);color:var(--text);font-weight:700}
+.challenge{margin-top:34px;padding:27px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.035)}
+.challenge h2{text-align:center;margin:0 0 12px;font-size:1.55rem}
+.challenge p{color:var(--muted);line-height:1.6}
+.challenge ul{margin:16px 0 0;padding-left:24px;color:var(--text);line-height:1.9}
+.terminal{margin:30px auto 0;width:max-content;max-width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:rgba(5,13,23,.65);color:var(--green);font-family:monospace;font-size:.86rem}
+.terminal:before{content:"student@apcyber:~$ ";color:var(--muted)}
+.back{display:block;width:max-content;margin:28px auto 0;color:var(--cyan);font-family:monospace;text-decoration:none}
+.back:hover{text-decoration:underline}
+footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 38px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@media(max-width:650px){header{gap:14px}.status{display:none}.challenge{padding:20px}footer{flex-direction:column}}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">🎣</span></p>
-<h1 style="margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 56.0px Arial; color: #f2f5f9; -webkit-text-stroke: #f2f5f9"><span class="s2"><b>YOU’VE BEEN PHISHED!</b><b></b></span></h1>
-<p class="p4"><span class="s2"><b>This was a simulated cybersecurity exercise by Mr Acker.</b><b></b></span></p>
-<p class="p5"><span class="s2">You clicked a link in a phishing simulation. In a real attack, this could have led to a fake login page, malware, credential theft, or another attempt to gain access to your account or device.</span></p>
-<p class="p6"><span class="s3">✅</span><span class="s1"><b> No password, personal information, or credentials were collected.</b></span></p>
-<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; text-align: center; font: 18.0px Arial; color: #f2f5f9; -webkit-text-stroke: #f2f5f9"><span class="s4">🔎</span><span class="s5"><b> Your Mission</b><b></b></span></h2>
-<p class="p8"><span class="s5">Before talking to anyone else, think back to the email you received. How many warning signs can you identify?</span></p>
-<ul class="ul1">
-  <li class="li9"><span class="s6"></span><span class="s5">Did you inspect the sender’s actual email address?</span></li>
-  <li class="li9"><span class="s6"></span><span class="s5">Was the message trying to create urgency or fear?</span></li>
-  <li class="li9"><span class="s6"></span><span class="s5">Was the request unexpected?</span></li>
-  <li class="li9"><span class="s6"></span><span class="s5">Did you hover over or inspect the link before clicking?</span></li>
-  <li class="li9"><span class="s6"></span><span class="s5">Did the destination match the organization that supposedly sent the message?</span></li>
-  <li class="li9"><span class="s6"></span><span class="s5">Did the email ask you to do something unusual or sensitive?</span></li>
+<div class="wrap">
+<header>
+<div class="brand">AP // CYBERSECURITY</div>
+<div class="status">SIMULATION COMPLETE</div>
+</header>
+
+<main>
+<div class="card">
+<div class="hook">🎣</div>
+<div class="eyebrow">// Social Engineering Lab</div>
+<h1>YOU'VE BEEN <span style="color:var(--cyan)">PHISHED!</span></h1>
+
+<div class="warning">This was a simulated cybersecurity exercise by Mr. Acker.</div>
+
+<p class="message">You clicked a link in a phishing simulation. In a real attack, this could have led to a fake login page, malware, credential theft, or another attempt to gain access to your account or device.</p>
+
+<div class="safe">✅ No password, personal information, or credentials were collected.</div>
+
+<section class="challenge">
+<h2>🔎 Your Mission</h2>
+<p>Before talking to anyone else, think back to the email you received. How many warning signs can you identify?</p>
+<ul>
+<li>Did you inspect the sender's actual email address?</li>
+<li>Was the message trying to create urgency or fear?</li>
+<li>Was the request unexpected?</li>
+<li>Did you hover over or inspect the link before clicking?</li>
+<li>Did the destination match the organization that supposedly sent the message?</li>
+<li>Did the email ask you to do something unusual or sensitive?</li>
 </ul>
-<p class="p10"><span class="s2">AP Cybersecurity Classroom Simulation • Stop. Inspect. Verify. Then click.</span></p>
+</section>
+
+<div class="terminal">lesson_learned --verify-before-clicking</div>
+<a class="back" href="index.html">← RETURN TO LAB PORTAL</a>
+</div>
+</main>
+
+<footer>
+<div>AP Cybersecurity • Classroom Simulation</div>
+<div>Stop • Inspect • Verify</div>
+</footer>
+</div>
 </body>
 </html>
