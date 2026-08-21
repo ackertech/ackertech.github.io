@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Simulation</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #16324f 0%, #08131f 55%, #03070b 100%);
+      color: #f5f7fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: min(860px, 100%);
+      background: rgba(10, 20, 32, 0.94);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 24px;
+      padding: 42px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+      text-align: center;
+      position: relative;
+    }
+
+    .hook {
+      font-size: 5rem;
+      margin-bottom: 8px;
+      animation: bob 1.8s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 7vw, 5rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .warning {
+      color: #ffd166;
+      font-weight: 700;
+      margin-top: 14px;
+      font-size: 1.25rem;
+    }
+
+    .message {
+      max-width: 680px;
+      margin: 24px auto 0;
+      color: #d8e0e8;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .safe {
+      margin: 24px auto;
+      padding: 16px 18px;
+      max-width: 650px;
+      border-radius: 14px;
+      background: rgba(76, 175, 80, 0.14);
+      border: 1px solid rgba(76, 175, 80, 0.45);
+      font-weight: 700;
+    }
+
+    .challenge {
+      text-align: left;
+      margin-top: 30px;
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .challenge h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .challenge ul {
+      line-height: 1.8;
+      padding-left: 24px;
+      margin-bottom: 0;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 0.92rem;
+      color: #94a3b8;
+    }
+
+    .scanline {
+      position: fixed;
+      top: -12%;
+      left: 0;
+      width: 100%;
+      height: 12%;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(80, 220, 255, 0.08),
+        transparent
+      );
+      animation: scan 5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    @keyframes scan {
+      from { top: -12%; }
+      to { top: 110%; }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 28px 20px; }
+      .hook { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+
+  <main class="card">
+    <div class="hook">🎣</div>
+
+    <h1>You’ve Been Phished!</h1>
+
+    <div class="warning">This was a simulated cybersecurity exercise.</div>
+
+    <p class="message">
+      You clicked a link in a phishing simulation. In a real attack, this could have
+      led to a fake login page, malware, credential theft, or another attempt to gain
+      access to your account or device.
+    </p>
+
+    <div class="safe">
+      ✅ No password, personal information, or credentials were collected.
+    </div>
+
+    <section class="challenge">
+      <h2>🔎 Your Mission</h2>
+      <p>Before talking to anyone else, think back to the email you received. How many warning signs can you identify?</p>
+      <ul>
+        <li>Did you inspect the sender’s actual email address?</li>
+        <li>Was the message trying to create urgency or fear?</li>
+        <li>Was the request unexpected?</li>
+        <li>Did you hover over or inspect the link before clicking?</li>
+        <li>Did the destination match the organization that supposedly sent the message?</li>
+        <li>Did the email ask you to do something unusual or sensitive?</li>
+      </ul>
+    </section>
+
+    <p class="footer">
+      AP Cybersecurity Classroom Simulation • Stop. Inspect. Verify. Then click.
+    </p>
+  </main>
+</body>
+</html>
