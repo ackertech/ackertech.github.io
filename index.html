@@ -13,6 +13,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:24p
 .hero{min-height:54vh;display:grid;align-items:center;padding:64px 0 54px}.eyebrow{color:var(--cyan);font-family:monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;margin-bottom:18px}h1{max-width:900px;margin:0;font-size:clamp(3rem,8vw,6.8rem);line-height:.92;letter-spacing:-.055em}.accent{color:var(--cyan)}.lead{max-width:720px;margin:28px 0 0;color:var(--muted);font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.65}.terminal{display:inline-block;margin-top:32px;padding:11px 15px;border:1px solid var(--border);border-radius:10px;background:rgba(5,13,23,.65);color:var(--green);font-family:monospace;font-size:.9rem}.terminal:before{content:"student@apcyber:~$ ";color:var(--muted)}
 section{padding:34px 0 72px}.section-title{display:flex;gap:14px;align-items:center;margin-bottom:24px}.section-title span{color:var(--cyan);font-family:monospace;font-size:.85rem}h2{margin:0;font-size:1.65rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{min-height:245px;display:flex;flex-direction:column;padding:25px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,rgba(16,36,59,.9),rgba(9,24,40,.88));text-decoration:none;color:inherit;transition:.18s}.card[href]:hover{transform:translateY(-5px);border-color:rgba(86,224,255,.6);box-shadow:0 18px 42px rgba(0,0,0,.26)}.icon{font-size:2rem;margin-bottom:28px}.card h3{margin:0 0 10px;font-size:1.25rem}.card p{margin:0;color:var(--muted);line-height:1.55;font-size:.95rem}.launch{margin-top:auto;padding-top:24px;color:var(--cyan);font-family:monospace;font-size:.82rem}.coming{opacity:.55}.notice{margin-top:24px;padding:18px 20px;border-left:3px solid var(--yellow);background:rgba(255,209,102,.06);color:var(--muted);line-height:1.55;border-radius:0 10px 10px 0}.notice strong{color:var(--yellow)}footer{display:flex;justify-content:space-between;gap:20px;padding:30px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.hero{min-height:auto;padding:70px 0 55px}footer{flex-direction:column}}
+.card.featured{border-color:var(--green);background:linear-gradient(145deg,rgba(22,65,57,.9),rgba(9,24,40,.88))}.featured .launch{color:var(--green)}
 </style>
 </head>
 <body>
@@ -22,18 +23,19 @@ section{padding:34px 0 72px}.section-title{display:flex;gap:14px;align-items:cen
 <div class="hero"><div>
 <div class="eyebrow">// Classroom Security Lab Portal</div>
 <h1>Think like an <span class="accent">attacker.</span><br>Act like a defender.</h1>
-<p class="lead">Welcome to Mr. Acker's AP Cybersecurity lab environment. Explore classroom simulations, investigate attacks, recognize vulnerabilities, and practice defending systems in a safe and authorized environment.</p>
+<p class="lead">Welcome to the AP Cybersecurity lab environment. Explore classroom simulations, investigate attacks, recognize vulnerabilities, and practice defending systems in a safe and authorized environment.</p>
 <div class="terminal">initialize cybersecurity_lab</div>
 </div></div>
 <section>
 <div class="section-title"><span>01 //</span><h2>Active Labs</h2></div>
 <div class="grid">
-<a class="card" href="social.html"><div class="icon">🎣</div><h3>Phishing</h3><p>Examine social engineering, suspicious messages, deceptive links, urgency, sender identity, and the human side of cybersecurity.</p><div class="launch">OPEN LAB →</div></a>
+<a class="card featured" href="MBCA_Cyber_Cup.html"><div class="icon">🚩</div><h3>MBCA Cyber Cup 2026</h3><p>Capture the Flag: investigate digital evidence, identify vulnerabilities, and solve 12 cybersecurity challenges in a 40-minute team competition.</p><div class="launch">LAUNCH CYBER CUP →</div></a>
+<a class="card" href="phishing.html"><div class="icon">🎣</div><h3>Phishing</h3><p>Examine social engineering, suspicious messages, deceptive links, urgency, sender identity, and the human side of cybersecurity.</p><div class="launch">OPEN LAB →</div></a>
 <a class="card" href="evil-twin.html"><div class="icon">📡</div><h3>Evil Twin</h3><p>Explore how a convincing wireless network can trick users and learn what to verify before trusting a Wi-Fi connection.</p><div class="launch">OPEN LAB →</div></a>
 <div class="card coming"><div class="icon">🔐</div><h3>Password Security</h3><p>Investigate password strength, hashing, dictionary attacks, and why small password choices can make a big security difference.</p><div class="launch">COMING SOON</div></div>
 <div class="card coming"><div class="icon">🌐</div><h3>Network Recon</h3><p>Learn how defenders identify hosts, services, ports, and potential exposure inside an instructor-approved lab network.</p><div class="launch">COMING SOON</div></div>
 <div class="card coming"><div class="icon">🕵️</div><h3>Digital Forensics</h3><p>Follow digital evidence, inspect artifacts, and reconstruct what happened during a simulated security incident.</p><div class="launch">COMING SOON</div></div>
-<div class="card coming"><div class="icon">🚩</div><h3>Cyber Challenges</h3><p>Put your skills together in classroom puzzles and capture-the-flag style challenges designed for authorized practice.</p><div class="launch">COMING SOON</div></div>
+
 </div>
 <div class="notice"><strong>WHITE HAT RULE:</strong> Everything in this environment is for authorized classroom use. Only test systems, accounts, networks, and resources that your instructor has explicitly authorized.</div>
 </section>
